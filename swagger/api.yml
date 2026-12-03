@@ -1817,7 +1817,15 @@ definitions:
         description: Generated unique identifier, this will be the same as the booking_id unless the same identifier has been provided for multiple bookings.
       booking_status:
         type: string
-        description: Status of the booking
+        enum: [BOOKING_STARTED, TENANT_SIGNED, CONTRACT_COMPLETE, CONTRACT_CANCELLED, CONTRACT_EXPIRED, CONTRACT_DELETED]
+        description: |
+          Status of the booking:
+          - `BOOKING_STARTED` - booking journey started, contract not yet signed by the tenant(s)
+          - `TENANT_SIGNED` - tenant(s) have signed, awaiting the property manager
+          - `CONTRACT_COMPLETE` - contract fully signed
+          - `CONTRACT_CANCELLED` - contract cancelled or disabled
+          - `CONTRACT_EXPIRED` - contract expired before being signed
+          - `CONTRACT_DELETED` - contract deleted
       property_manager:
         description: Details of the booking's property manager
         $ref: '#/definitions/BookingStatusPropertyManager'
