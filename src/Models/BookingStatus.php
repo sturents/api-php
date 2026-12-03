@@ -23,7 +23,14 @@ class BookingStatus extends SwaggerModel
 	protected $unique_booking_id;
 
 	/**
-	 * Status of the booking
+	 * Status of the booking:
+	 * - `BOOKING_STARTED` - booking journey started, contract not yet signed by the tenant(s)
+	 * - `TENANT_SIGNED` - tenant(s) have signed, awaiting the property manager
+	 * - `CONTRACT_COMPLETE` - contract fully signed
+	 * - `CONTRACT_CANCELLED` - contract cancelled or disabled
+	 * - `CONTRACT_EXPIRED` - contract expired before being signed
+	 * - `CONTRACT_DELETED` - contract deleted
+	 *
 	 * @var string
 	 * @required
 	 */
