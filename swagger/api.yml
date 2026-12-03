@@ -748,6 +748,69 @@ paths:
           $ref: '#/definitions/Error'
         default:
           $ref: '#/definitions/Error'
+x-webhooks:
+  bookingStatus:
+    post:
+      summary: Booking status changed
+      description: |
+        If a webhook URL is configured for your channel, we will POST to it when a hosted booking reaches each of the following statuses:
+        - `BOOKING_STARTED`
+        - `TENANT_SIGNED`
+        - `CONTRACT_COMPLETE`
+        - `CONTRACT_CANCELLED`
+        - `CONTRACT_DELETED`
+
+        Each status is sent at most once per booking. The request body is a JSON `BookingStatus` object, the same as the `GET /booking-status` response, and is sent unwrapped (with no `data` key).
+
+        Any 2xx response is treated as successful delivery. We do not retry when your endpoint returns an HTTP error code, but we do retry if we encounter a network error reaching it.
+
+        The webhook can be used as a trigger to fetch the latest state via `GET /booking-status` using the `booking_id` in the payload.
+      tags:
+        - Tracking booking journeys
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/definitions/BookingStatus'
+            example:
+              booking_id: abc-123
+              unique_booking_id: abc-123
+              booking_status: CONTRACT_COMPLETE
+              property_manager:
+                id: x7Kp2Q
+                name: Example Lettings
+              property_address:
+                name: Flat 4
+                number: '12'
+                street: High Street
+                city: Leeds
+                postcode: LS1 1AA
+              currency: GBP
+              tenants:
+                - title: Ms
+                  first_name: Alex
+                  last_name: Smith
+                  email: alex.smith@example.com
+                  phone: '07700900123'
+                  guarantor_required: false
+                  rent_pw: 165
+                  total_rent: 7165.71
+                  rent_instalments: 10
+                  signed_datetime: '2027-03-02 14:21:08'
+              tenancy:
+                created_datetime: '2027-03-01 10:15:42'
+                booking_option: 'Full year 27/28'
+                contract_start_date: '2027-09-01'
+                contract_end_date: '2028-06-30'
+                contract_length: 304
+                rent_pppw: 165
+                total_contract_value: 7165.71
+                tenancy_size: 1
+                booking_expiry_datetime: '2027-03-08 10:15:42'
+      responses:
+        '200':
+          description: Any 2xx status acknowledges receipt
 definitions:
   GetError:
     description: |

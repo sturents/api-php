@@ -26,6 +26,8 @@ Make every endpoint/model change in `swagger/api.yml` and the relevant per-audie
 
 This runs `composer update` (via `composer.phar` if present), wipes `src/Models` and `src/Requests`, and rebuilds them via `sturents/swagger-php-model-generator`. Review the diff: unrelated churn usually means the generator version changed.
 
+Webhooks are documented under a top-level `x-webhooks` key (a Redoc extension; Swagger 2.0 has no native webhooks). Redoc doesn't convert `x-webhooks` from 2.0 to 3.0, so payloads there must use OpenAPI 3 `requestBody.content` form, not a 2.0 `in: body` parameter, or Redoc won't show them. The generator ignores `x-webhooks`.
+
 Static analysis: `vendor/bin/psalm` (config in `psalm.xml`).
 
 Spec changes must reflect what the live API actually does. External contributors should base them on the published docs or on observed API responses. StuRents maintainers with access to the API server code can record its local path in a gitignored `CLAUDE.local.md`. If that file exists, check changes against it.
