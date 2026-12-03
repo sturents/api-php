@@ -9,5 +9,5 @@ swagger/api.json
 swagger-json
 examples/_config.php
 composer.lock
-redoc/
 redoc-static.html
+CLAUDE.local.md
