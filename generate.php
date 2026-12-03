@@ -3,6 +3,9 @@
 use SwaggerGen\GenerateModels;
 use SwaggerGen\GenerateRequests;
 
+// Ensure packages such as sturents/swagger-php-model-generator are upto date when generating
+$composer = file_exists(__DIR__.'/composer.phar') ? 'php '.escapeshellarg(__DIR__.'/composer.phar') : 'composer';
+shell_exec("$composer update");
 require __DIR__.'/vendor/autoload.php';
 
 $namespace = "SturentsLib\\Api";

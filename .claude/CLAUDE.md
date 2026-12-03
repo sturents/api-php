@@ -14,13 +14,19 @@ Usage for package consumers is documented in `README.md` and `examples/`; don't 
 - `src/*Client.php` - hand-written HTTP clients that add HMAC auth query params. Signing differs per client: `DisplayClient` signs the timestamp only, while `UploadClient` and `ChannelClient` sign body + timestamp. Keep this in line with the Auth descriptions in the matching spec
 - `src/Requests/SwaggerRequest.php`, `SwaggerClient.php` - base classes the generated requests extend
 
+## Composer
+
+Run Composer through the local phar: `php composer.phar <command>`, not a global `composer`.
+
 ## Changing the spec
 
 Make every endpoint/model change in `swagger/api.yml` and the relevant per-audience spec(s), keeping them in sync. Then regenerate:
 
     php generate.php
 
-This runs `composer update`, wipes `src/Models` and `src/Requests`, and rebuilds them via `sturents/swagger-php-model-generator`. Review the diff: unrelated churn usually means the generator version changed.
+This runs `composer update` (via `composer.phar` if present), wipes `src/Models` and `src/Requests`, and rebuilds them via `sturents/swagger-php-model-generator`. Review the diff: unrelated churn usually means the generator version changed.
+
+Webhooks are documented under a top-level `x-webhooks` key (a Redoc extension; Swagger 2.0 has no native webhooks). Redoc doesn't convert `x-webhooks` from 2.0 to 3.0, so payloads there must use OpenAPI 3 `requestBody.content` form, not a 2.0 `in: body` parameter, or Redoc won't show them. The generator ignores `x-webhooks`.
 
 Static analysis: `vendor/bin/psalm` (config in `psalm.xml`).
 
