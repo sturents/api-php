@@ -1812,6 +1812,7 @@ definitions:
   BookingStatusTenancy:
     type: object
     required:
+      - tenancy_id
       - created_datetime
       - booking_option
       - contract_start_date
@@ -1822,6 +1823,9 @@ definitions:
       - tenancy_size
       - booking_expiry_datetime
     properties:
+      tenancy_id:
+        type: string
+        description: StuRents identifier of the tenancy created from the booking
       created_datetime:
         type: string
         description: Date and time that the contract was created

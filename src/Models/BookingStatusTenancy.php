@@ -7,6 +7,13 @@ namespace SturentsLib\Api\Models;
 class BookingStatusTenancy extends SwaggerModel
 {
 	/**
+	 * StuRents identifier of the tenancy created from the booking
+	 * @var string
+	 * @required
+	 */
+	protected $tenancy_id;
+
+	/**
 	 * Date and time that the contract was created
 	 * @var string
 	 * @required
@@ -74,6 +81,28 @@ class BookingStatusTenancy extends SwaggerModel
 	 * @required
 	 */
 	protected $booking_expiry_datetime;
+
+
+	/**
+	 * @return string
+	 */
+	public function getTenancyId()
+	{
+		return $this->tenancy_id;
+	}
+
+
+	/**
+	 * @param string $tenancy_id
+	 *
+	 * @return $this
+	 */
+	public function setTenancyId($tenancy_id)
+	{
+		$this->tenancy_id = $tenancy_id;
+
+		return $this;
+	}
 
 
 	/**
